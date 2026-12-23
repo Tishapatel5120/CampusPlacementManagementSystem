@@ -1,0 +1,270 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Campus Placements</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', sans-serif;
+            color: #263247;
+        }
+
+        .topbar {
+            background: #17243b;
+            color: white;
+            padding: 20px 0;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #243b63, #3567a5);
+            color: white;
+            border-radius: 18px;
+            padding: 35px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(30, 55, 90, .12);
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #17243b;
+            margin-bottom: 20px;
+        }
+
+        .stat-card, .action-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(30, 50, 80, .06);
+            height: 100%;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .stat-card:hover, .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(30, 50, 80, .12);
+        }
+
+        .stat-card {
+            padding: 23px;
+        }
+
+        .stat-icon, .action-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .blue { background: #e8f0ff; color: #2864c5; }
+        .green { background: #e4f7ed; color: #16834a; }
+        .cyan { background: #e1f7fb; color: #16869b; }
+        .orange { background: #fff0df; color: #d47a19; }
+        .purple { background: #f0eaff; color: #7952b3; }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #17243b;
+        }
+
+        .stat-label {
+            color: #758197;
+            font-size: 14px;
+        }
+
+        .action-card {
+            padding: 25px;
+        }
+
+        .action-icon {
+            font-size: 27px;
+            color: #3567a5;
+        }
+
+        .btn-primary {
+            background: #285b9e;
+            border-color: #285b9e;
+        }
+
+        .btn-primary:hover {
+            background: #1d477e;
+            border-color: #1d477e;
+        }
+
+        .footer {
+            color: #8993a5;
+            font-size: 13px;
+            text-align: center;
+            padding: 30px 0 15px;
+        }
+
+        @media (max-width: 576px) {
+            .welcome { padding: 25px; }
+            .welcome h2 { font-size: 23px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="brand">
+            <i class="bi bi-mortarboard-fill me-2"></i>
+            Campus Placements
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-light btn-sm px-3">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<div class="container pb-4">
+
+    <div class="welcome">
+        <p class="mb-2 text-white-50">ADMINISTRATION PORTAL</p>
+        <div class="row align-items-center">
+            <div class="col-md-9">
+                <h2 class="fw-bold">Admin Dashboard</h2>
+                <p class="mb-0 text-white-50">
+                    Manage students, companies, placement opportunities and applications.
+                </p>
+            </div>
+            <div class="col-md-3 text-md-end mt-3 mt-md-0">
+                <i class="bi bi-speedometer2" style="font-size: 70px; opacity: .8;"></i>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="section-title mt-5">Placement Statistics</h4>
+
+    <div class="row g-3">
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+                <div class="stat-number">{{ total_students }}</div>
+                <div class="stat-label">Total Registered Students</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="bi bi-buildings-fill"></i></div>
+                <div class="stat-number">{{ total_companies }}</div>
+                <div class="stat-label">Total Companies</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon cyan"><i class="bi bi-briefcase-fill"></i></div>
+                <div class="stat-number">{{ total_jobs }}</div>
+                <div class="stat-label">Total Job Opportunities</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div class="stat-number">{{ total_applications }}</div>
+                <div class="stat-label">Total Applications</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="bi bi-hourglass-split"></i></div>
+                <div class="stat-number">{{ shortlisted_applications }}</div>
+                <div class="stat-label">Shortlisted Applications</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="bi bi-check-circle-fill"></i></div>
+                <div class="stat-number">{{ selected_applications }}</div>
+                <div class="stat-label">Selected Applications</div>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="section-title mt-5">Admin Actions</h4>
+
+    <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="action-card">
+                <div class="action-icon"><i class="bi bi-briefcase-fill"></i></div>
+                <h5 class="fw-bold">Manage Job Opportunities</h5>
+                <p class="text-muted">
+                    Add, edit and delete placement opportunities.
+                </p>
+                <a href="{% url 'manage_jobs' %}" class="btn btn-primary w-100">
+                    Manage Jobs <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="action-card">
+                <div class="action-icon"><i class="bi bi-file-earmark-check-fill"></i></div>
+                <h5 class="fw-bold">Manage Applications</h5>
+                <p class="text-muted">
+                    Review student applications and update their status.
+                </p>
+                <a href="{% url 'admin_applications' %}" class="btn btn-success w-100">
+                    Manage Applications <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="action-card">
+                <div class="action-icon"><i class="bi bi-buildings-fill"></i></div>
+                <h5 class="fw-bold">Manage Companies</h5>
+                <p class="text-muted">
+                    View and manage registered companies.
+                </p>
+                <a href="{% url 'manage_companies' %}" class="btn btn-dark w-100">
+                    Manage Companies <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Campus Placement Management System
+        <br>
+        Administration Portal
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Opportunities | Campus Placements</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', sans-serif;
+            color: #263247;
+        }
+
+        .topbar {
+            background: #17243b;
+            color: white;
+            padding: 20px 0;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .page-header {
+            background: linear-gradient(120deg, #243b63, #3567a5);
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin: 30px 0;
+        }
+
+        .page-header h2 {
+            font-weight: 700;
+        }
+
+        .job-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 50, 80, .06);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(30, 50, 80, .12);
+        }
+
+        .company-name {
+            color: #3567a5;
+            font-weight: 600;
+        }
+
+        .job-description {
+            color: #68758a;
+            line-height: 1.6;
+        }
+
+        .job-detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .job-detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #758197;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .status {
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .eligible {
+            background: #e4f7ed;
+            color: #16834a;
+        }
+
+        .not-eligible {
+            background: #fdeaea;
+            color: #c03939;
+        }
+
+        .applied {
+            background: #e8f0ff;
+            color: #2864c5;
+        }
+
+        .deadline {
+            background: #fff5e8;
+            color: #b96b12;
+            padding: 12px;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+        .btn-primary {
+            background: #285b9e;
+            border-color: #285b9e;
+        }
+
+        .btn-primary:hover {
+            background: #1d477e;
+            border-color: #1d477e;
+        }
+
+        .footer {
+            color: #8993a5;
+            font-size: 13px;
+            text-align: center;
+            padding: 30px 0 15px;
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 24px;
+            }
+
+            .job-detail {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="brand">
+            <i class="bi bi-mortarboard-fill me-2"></i>
+            Campus Placements
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-sm">
+            <i class="bi bi-house-door me-1"></i> Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="container pb-4">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <p class="text-white-50 mb-2">CAREER OPPORTUNITIES</p>
+
+        <h2>Explore Job Opportunities</h2>
+
+        <p class="mb-0 text-white-50">
+            Welcome, {{ student.full_name }}.
+            Discover opportunities and check your placement eligibility.
+        </p>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h4 class="fw-bold mb-0">Available Positions</h4>
+
+        <a href="{% url 'my_applications' %}" class="btn btn-outline-primary">
+            <i class="bi bi-file-earmark-check me-1"></i> My Applications
+        </a>
+    </div>
+
+    {% if jobs %}
+
+        <div class="row g-4">
+
+            {% for job in jobs %}
+
+                <div class="col-lg-6">
+
+                    <div class="card job-card h-100">
+
+                        <div class="card-body p-4">
+
+                            <!-- Job Title -->
+                            <div class="mb-3">
+                                <h4 class="fw-bold mb-2">
+                                    {{ job.job_title }}
+                                </h4>
+
+                                <div class="company-name">
+                                    <i class="bi bi-building me-1"></i>
+                                    {{ job.company.company_name }}
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <p class="job-description">
+                                {{ job.description }}
+                            </p>
+
+                            <hr>
+
+                            <!-- Job Details -->
+                            <div class="job-detail">
+                                <span class="detail-label">
+                                    <i class="bi bi-geo-alt me-1"></i> Location
+                                </span>
+                                <span class="detail-value">
+                                    {{ job.company.location }}
+                                </span>
+                            </div>
+
+                            <div class="job-detail">
+                                <span class="detail-label">Minimum CGPA</span>
+                                <span class="detail-value">{{ job.minimum_cgpa }}</span>
+                            </div>
+
+                            <div class="job-detail">
+                                <span class="detail-label">Eligible Branches</span>
+                                <span class="detail-value">{{ job.eligible_branches }}</span>
+                            </div>
+
+                            <div class="job-detail">
+                                <span class="detail-label">Maximum Backlogs</span>
+                                <span class="detail-value">{{ job.maximum_backlogs }}</span>
+                            </div>
+
+                            <div class="deadline">
+                                <i class="bi bi-calendar-event me-2"></i>
+                                <strong>Application Deadline:</strong>
+                                {{ job.application_deadline }}
+                            </div>
+
+                            <hr>
+
+                            <!-- Eligibility and Apply -->
+                            {% if job.is_eligible %}
+
+                                <div class="status eligible mb-3">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    You are eligible for this job.
+                                </div>
+
+                                {% if job.already_applied %}
+
+                                    <div class="status applied text-center">
+                                        <i class="bi bi-check2-all me-2"></i>
+                                        Already Applied
+                                    </div>
+
+                                {% else %}
+
+                                    <form method="POST" action="{% url 'apply_job' job.id %}">
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="btn btn-success w-100 py-2">
+                                            <i class="bi bi-send me-2"></i>
+                                            Apply for This Job
+                                        </button>
+                                    </form>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <div class="status not-eligible mb-3">
+                                    <i class="bi bi-x-circle-fill me-2"></i>
+                                    You are not eligible for this job.
+                                </div>
+
+                                <strong class="d-block mb-2">Reasons:</strong>
+
+                                <ul class="text-danger">
+                                    {% for reason in job.ineligibility_reasons %}
+                                        <li>{{ reason }}</li>
+                                    {% endfor %}
+                                </ul>
+
+                                <button class="btn btn-secondary w-100" disabled>
+                                    Not Eligible
+                                </button>
+
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-briefcase text-primary" style="font-size: 45px;"></i>
+
+                <h5 class="fw-bold mt-3">No Job Opportunities Yet</h5>
+
+                <p class="text-muted mb-0">
+                    New placement opportunities will appear here when available.
+                </p>
+            </div>
+        </div>
+
+    {% endif %}
+
+    <div class="footer">
+        Campus Placement Management System
+        <br>
+        Student Portal
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
